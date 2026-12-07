@@ -14,6 +14,7 @@ describe('ContactForm', () => {
 
     expect(screen.getByLabelText(/Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Phone/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Message/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Send Message/i })).toBeInTheDocument();
   });
@@ -28,7 +29,21 @@ describe('ContactForm', () => {
     fireEvent.click(screen.getByRole('button', { name: /Send Message/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Message sent successfully!/i)).toBeInTheDocument();
+      expect(screen.getByText(/your message has been sent/i)).toBeInTheDocument();
     });
+  });
+
+  it('does not submit when the email address is malformed', async () => {
+    (global.fetch as jest.Mock).mockClear();
+    render(<ContactForm />);
+
+    fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: 'John Doe' } });
+    fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: 'not-an-email' } });
+    fireEvent.change(screen.getByLabelText(/Message/i), { target: { value: 'Test message' } });
+
+    fireEvent.click(screen.getByRole('button', { name: /Send Message/i }));
+
+    expect(await screen.findByText(/valid email address/i)).toBeInTheDocument();
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 });

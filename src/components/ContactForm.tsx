@@ -5,6 +5,7 @@ import styles from './ContactForm.module.css';
 type FormData = {
   name: string;
   email: string;
+  phone: string;
   message: string;
 };
 
@@ -33,7 +34,7 @@ const ContactForm = () => {
       } else {
         setIsError(true);
       }
-    } catch (error) {
+    } catch {
       setIsError(true);
     } finally {
       setIsSubmitting(false);
@@ -41,30 +42,71 @@ const ContactForm = () => {
   };
 
   if (isSuccess) {
-    return <p>Message sent successfully!</p>;
+    return (
+      <p role="status" className={styles.success}>
+        Thank you, your message has been sent. I’ll be in touch soon.
+      </p>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
       <div className={styles.formGroup}>
         <label htmlFor="name">Name</label>
-        <input id="name" {...register('name', { required: 'Name is required' })} />
-        {errors.name && <p className={styles.error}>{errors.name.message}</p>}
+        <input
+          id="name"
+          autoComplete="name"
+          aria-invalid={errors.name ? 'true' : undefined}
+          aria-describedby={errors.name ? 'name-error' : undefined}
+          {...register('name', { required: 'Name is required' })}
+        />
+        {errors.name && <p id="name-error" className={styles.error}>{errors.name.message}</p>}
       </div>
       <div className={styles.formGroup}>
         <label htmlFor="email">Email</label>
-        <input id="email" type="email" {...register('email', { required: 'Email is required' })} />
-        {errors.email && <p className={styles.error}>{errors.email.message}</p>}
+        <input
+          id="email"
+          type="email"
+          autoComplete="email"
+          aria-invalid={errors.email ? 'true' : undefined}
+          aria-describedby={errors.email ? 'email-error' : undefined}
+          {...register('email', {
+            required: 'Email is required',
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: 'Please enter a valid email address',
+            },
+          })}
+        />
+        {errors.email && <p id="email-error" className={styles.error}>{errors.email.message}</p>}
+      </div>
+      <div className={styles.formGroup}>
+        <label htmlFor="phone">
+          Phone <span className={styles.optional}>(optional)</span>
+        </label>
+        <input id="phone" type="tel" autoComplete="tel" {...register('phone')} />
       </div>
       <div className={styles.formGroup}>
         <label htmlFor="message">Message</label>
-        <textarea id="message" {...register('message', { required: 'Message is required' })} />
-        {errors.message && <p className={styles.error}>{errors.message.message}</p>}
+        <textarea
+          id="message"
+          aria-invalid={errors.message ? 'true' : undefined}
+          aria-describedby={errors.message ? 'message-error' : undefined}
+          {...register('message', { required: 'Message is required' })}
+        />
+        {errors.message && <p id="message-error" className={styles.error}>{errors.message.message}</p>}
       </div>
+      <p className={styles.privacy}>
+        I’ll only use the details you send here to reply to your enquiry.
+      </p>
       <button type="submit" className={styles.button} disabled={isSubmitting}>
         {isSubmitting ? 'Sending...' : 'Send Message'}
       </button>
-      {isError && <p className={styles.error}>Failed to send message. Please try again.</p>}
+      {isError && (
+        <p role="alert" className={styles.error}>
+          Sorry, your message could not be sent. Please try again, or call me instead.
+        </p>
+      )}
     </form>
   );
 };

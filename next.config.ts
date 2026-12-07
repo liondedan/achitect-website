@@ -1,18 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  pageExtensions: ['ts', 'tsx'],
-  /* config options here */
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
+  async redirects() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'via.placeholder.com',
-        port: '',
-        pathname: '/**',
+        source: "/process-and-services",
+        destination: "/process",
+        permanent: true,
       },
-    ],
+    ];
   },
 };
 

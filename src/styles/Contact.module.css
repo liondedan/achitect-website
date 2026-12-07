@@ -1,0 +1,9 @@
+.details p + p {
+  margin-top: var(--space-3);
+}
+
+.label {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}

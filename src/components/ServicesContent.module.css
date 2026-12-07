@@ -1,55 +1,26 @@
-.container {
-  padding: 2rem;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.intro {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.title {
-  margin-bottom: 1rem;
-}
-
-.paragraph {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: #666;
-}
-
-.hr {
-  border: 0;
-  height: 1px;
-  background: #ddd;
-  margin: 3rem 0;
-}
-
-.section {
-  margin-bottom: 2rem;
-}
-
-.subtitle {
-  margin-bottom: 1rem;
-}
-
 .serviceList {
   list-style: none;
-  padding: 0;
-  margin-top: 1rem;
+  margin-top: var(--space-3);
+  border-bottom: 1px solid var(--line);
 }
 
-.serviceListItem {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  padding-left: 1.5rem;
-  position: relative;
+.serviceList li {
+  max-width: none;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
-.serviceListItem::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: #333;
+/* Two columns once there is room, each item keeping its own rule. */
+@media (min-width: 700px) {
+  .serviceList {
+    column-count: 2;
+    column-gap: var(--col-gap);
+    border-bottom: none;
+  }
+
+  .serviceList li {
+    break-inside: avoid;
+  }
 }

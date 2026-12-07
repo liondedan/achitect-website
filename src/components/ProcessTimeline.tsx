@@ -8,11 +8,13 @@ interface ProcessTimelineProps {
 
 const ProcessTimeline: React.FC<ProcessTimelineProps> = ({ steps }) => {
   return (
-    <div className={styles.timeline}>
+    <ol className={styles.timeline}>
       {steps.map((step, index) => (
-        <ProcessStepCard key={index} step={step} />
+        <li key={step.title} className={styles.item}>
+          <ProcessStepCard step={step} number={index + 1} />
+        </li>
       ))}
-    </div>
+    </ol>
   );
 };
 

@@ -12,6 +12,8 @@ const mockAboutMeData: AboutMe = {
       type: 'image',
       url: '/test-image-1.jpg',
       altText: 'A descriptive alt text for the first image.',
+      width: 800,
+      height: 600,
     },
     {
       type: 'text',
@@ -21,6 +23,8 @@ const mockAboutMeData: AboutMe = {
       type: 'image',
       url: '/test-image-2.jpg',
       altText: 'A descriptive alt text for the second image.',
+      width: 800,
+      height: 600,
     },
   ],
 };

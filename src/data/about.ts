@@ -5,32 +5,36 @@ export const aboutMeData: AboutMe = {
     {
       type: 'text',
       content:
-        'I’ve worked in architecture for over 30 years. After studying in Cardiff and travelling across Europe to explore design and buildings, I began my career in Cambridge before returning to Pembrokeshire to set up my own practice — which I’ve run ever since.',
+        'I’ve worked in architecture for over 30 years. After studying at UWIST Cardiff and travelling across Europe to explore historic buildings and design, I began my career in Cambridge before returning to Pembrokeshire, where I spent three decades as a director of Pembroke Design Limited.',
     },
     {
       type: 'image',
       url: '/profile-image.jpg',
-      altText: 'A professional headshot of the architectural designer.',
+      altText: 'Black-and-white portrait of the designer.',
+      width: 1024,
+      height: 1024,
     },
     {
       type: 'text',
       content:
-        'Over the years, I’ve worked on everything from city flats and commercial projects to listed buildings and rural new-builds. But it’s the work with families and individuals that I find most rewarding — helping shape homes that are practical, personal, and built to last.',
+        'Over the years I’ve worked on city flats, commercial and community projects, extensions, new builds and listed buildings. The work I find most rewarding is with families and individuals, helping them create and shape a home that suits them and will last.',
     },
     {
       type: 'text',
       content:
-        'Born and raised here in West Wales, I know the planning systems, the landscape, and the people. I’m a fluent Welsh speaker and work closely with local professionals and trades — helping move projects forward with confidence and care.',
+        'I was born and raised in West Wales and have a wealth of experience with its planning systems, its landscape and its people. I’m a fluent Welsh speaker and work closely with local professionals and trades, which helps keep projects moving.',
     },
     {
       type: 'image',
       url: '/wales-local-builder-designer.jpg',
-      altText: 'A picture of a local welsh builder designer',
+      altText: 'A farm track leading to a field gate between autumn trees.',
+      width: 1280,
+      height: 1600,
     },
     {
       type: 'text',
       content:
-        'Having designed and built several homes and extensions for myself, I also understand the process from a client’s perspective — the decisions, the costs, the excitement. If you’re planning something new, I’d love to help make it happen.',
+        'As a keen DIYer I’ve designed and renovated several homes and extensions for myself, so I also know what the process is like from the client’s side: the decisions, the costs and the excitement. If you’re planning something new, I’d be glad to help.',
     },
   ],
 };

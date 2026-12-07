@@ -1,58 +1,60 @@
-import Head from "next/head";
+import Link from "next/link";
 import styles from "@/styles/Home.module.css";
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Seo from "@/components/Seo";
+import CallToAction from "@/components/CallToAction";
+import { businessSchema } from "@/config/site";
+import { servicesData } from "@/data/services";
+import { processSteps } from "@/data/process";
 
 export default function Home() {
   return (
     <>
-      <Head>
-        <title>Architectural Designer in Pembrokeshire & Wales | Planning Permission | Wales Design</title>
-        <meta name="description" content="Expert architectural designer in Pembrokeshire and Wales, specializing in extensions, renovations, and planning permission. Contact Wales Design for a consultation." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "name": "Wales Design",
-              "image": "https://www.yourwebsite.com/wales-architect.jpg",
-              "@id": "",
-              "url": "https://www.yourwebsite.com",
-              "telephone": "Your Phone Number",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Your Street Address",
-                "addressLocality": "Pembrokeshire",
-                "addressRegion": "Wales",
-                "postalCode": "Your Postal Code",
-                "addressCountry": "GB"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 0.0,
-                "longitude": 0.0
-              },
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday"
-                ],
-                "opens": "09:00",
-                "closes": "17:00"
-              }
-            })
-          }}
-        />
-      </Head>
-      <main className={styles.main}>
+      <Seo
+        fullTitle
+        title="Architectural Designer in Pembrokeshire & West Wales | Wales Design"
+        description="Welsh-speaking architectural designer in Pembrokeshire and West Wales, specialising in alterations, extensions, renovations and planning permission. Contact Wales Design for a free initial chat."
+        path="/"
+        jsonLd={[businessSchema()]}
+      />
+      <main className="main-content">
         <Hero />
+
+        <section className="section grid" aria-labelledby="home-services">
+          <div className="margin-col">
+            <h2 id="home-services">What I can help with</h2>
+            <p className={styles.more}>
+              <Link href="/services">All services</Link>
+            </p>
+          </div>
+          <ul className={`${styles.services} content-col`}>
+            {servicesData.serviceSections.map((section) => (
+              <li key={section.title}>
+                <h3>{section.title}</h3>
+                <p>{section.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section grid" aria-labelledby="home-process">
+          <div className="margin-col">
+            <h2 id="home-process">How I work</h2>
+            <p className={styles.more}>
+              <Link href="/process">The full process</Link>
+            </p>
+          </div>
+          <ol className={`${styles.steps} content-col`}>
+            {processSteps.map((step, index) => (
+              <li key={step.title}>
+                <span className={styles.stepNumber} aria-hidden="true">{index + 1}</span>
+                <span>{step.title}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <CallToAction />
       </main>
     </>
   );

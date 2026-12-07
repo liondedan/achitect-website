@@ -1,72 +1,106 @@
 .header {
   width: 100%;
-  padding: 2rem 4rem; /* More horizontal padding */
-  display: flex;
-  justify-content: space-between; /* Align items to the edges */
-  align-items: center;
-  border-bottom: 1px solid var(--color-grey-light); /* Subtle separator */
+  border-bottom: 1px solid var(--line);
 }
 
-.logo a {
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--color-black);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--gutter);
 }
+
+.logo {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .nav ul {
   list-style: none;
   display: flex;
-  gap: 2.5rem; /* Increased gap */
-  font-size: 1rem; /* Slightly smaller for elegance */
-  text-transform: uppercase; /* Architectural feel */
-  letter-spacing: 0.05em;
+  gap: var(--space-4);
+}
+
+.nav li {
+  max-width: none;
 }
 
 .nav a {
-  text-decoration: none;
-  color: var(--color-black);
-  transition: color 0.2s ease-in-out;
+  font-size: 1rem;
+  font-weight: 500;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
 }
 
 .nav a:hover {
-  color: var(--color-grey-dark);
+  border-bottom-color: var(--line);
+}
+
+.nav a[aria-current='page'] {
+  border-bottom-color: var(--red-line);
 }
 
 .menuButton {
   display: none;
+  /* Sits above the full-screen menu so it can always be closed. */
+  position: relative;
+  z-index: 20;
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
 }
 
-@media (max-width: 767px) {
-  .nav {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .navOpen {
-    display: flex;
-  }
-
-  .nav ul {
-    flex-direction: column;
-    gap: 2rem;
-    font-size: 1.5rem;
+@media (max-width: 899px) {
+  .logo {
+    position: relative;
+    z-index: 20;
   }
 
   .menuButton {
     display: block;
+  }
+
+  .nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    padding: 7rem var(--gutter) var(--space-4);
+    background: var(--paper);
+    overflow-y: auto;
+  }
+
+  .navOpen {
+    display: block;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav li {
+    border-top: 1px solid var(--line);
+  }
+
+  .nav a {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: none;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+
+  .nav a[aria-current='page'] {
+    color: var(--red-line);
   }
 }

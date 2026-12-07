@@ -1,8 +1,8 @@
 .form {
   display: grid;
-  gap: 2rem;
+  gap: var(--space-3);
   width: 100%;
-  max-width: 700px;
+  max-width: 40rem;
 }
 
 .formGroup {
@@ -11,62 +11,80 @@
 }
 
 .formGroup label {
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-grey-dark);
+  margin-bottom: var(--space-1);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
 }
 
 .formGroup input,
 .formGroup textarea {
-  padding: 1rem;
-  border: 1px solid var(--color-grey-medium);
-  border-radius: var(--border-radius);
-  font-size: 1rem;
-  font-family: var(--font-primary);
-  background-color: var(--color-white);
-  transition: border-color 0.2s;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 0;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--paper);
 }
 
-.formGroup input:focus,
-.formGroup textarea:focus {
-  outline: none;
-  border-color: var(--color-black);
+.formGroup input:focus-visible,
+.formGroup textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.formGroup input[aria-invalid='true'],
+.formGroup textarea[aria-invalid='true'] {
+  border-color: var(--red-line);
 }
 
 .formGroup textarea {
-  min-height: 150px;
+  min-height: 10rem;
   resize: vertical;
 }
 
 .button {
-  padding: 1rem 2.5rem;
-  border: none;
-  border-radius: var(--border-radius);
-  background-color: var(--color-black);
-  color: var(--color-white);
+  justify-self: start;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background-color: var(--ink);
+  color: var(--paper);
+  font: inherit;
   font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
-  justify-self: flex-start; /* Align button to the left */
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 
 .button:hover {
-  background-color: #333;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 .button:disabled {
-  background-color: var(--color-grey-medium);
+  border-color: var(--line);
+  background-color: var(--line);
+  color: var(--ink);
   cursor: not-allowed;
 }
 
 .error {
-  margin-top: 0.5rem;
-  color: #ff0000;
-  font-size: 0.875rem;
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+  color: var(--red-line);
+}
+
+.privacy {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.success {
+  padding: var(--space-3);
+  border: 1px solid var(--ink);
 }

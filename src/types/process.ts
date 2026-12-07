@@ -3,7 +3,7 @@ export interface ProcessStep {
   description: string;
 }
 
-export interface Service {
-  name: string;
-  description: string;
+export interface Faq {
+  question: string;
+  answer: string;
 }

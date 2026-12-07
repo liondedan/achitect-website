@@ -1,12 +1,83 @@
 .footer {
-  padding: 2rem 0;
-  text-align: center;
-  border-top: 1px solid #eaeaea;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin-top: auto;
 }
 
-.footer p {
-  margin: 0;
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-4);
+}
+
+/* Cells share their borders, as they would on a drawing sheet. */
+.titleBlock {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--ink);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--space-3);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cell + .cell {
+  border-top: 1px solid var(--ink);
+}
+
+.name {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.label {
+  margin-bottom: var(--space-1);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.cell a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.cell a:hover {
+  text-decoration-color: var(--red-line);
+}
+
+.pages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.125rem var(--space-3);
+}
+
+.legal {
+  max-width: none;
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .titleBlock {
+    grid-template-columns: 4fr 2.5fr 3fr 2.5fr;
+  }
+
+  .cell {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+
+  .cell + .cell {
+    border-top: none;
+    border-left: 1px solid var(--ink);
+  }
 }
