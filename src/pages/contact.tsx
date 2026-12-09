@@ -1,24 +1,54 @@
 import type { NextPage } from 'next';
-import Head from 'next/head';
-import Header from '../components/Header';
+import Seo from '../components/Seo';
 import ContactForm from '../components/ContactForm';
-import styles from '../styles/Home.module.css';
+import { businessSchema, siteConfig } from '../config/site';
+import styles from '../styles/Contact.module.css';
 
 const ContactPage: NextPage = () => {
+  const { phone, email, address } = siteConfig;
+
   return (
     <div className="page-container">
-      <Head>
-        <title>Contact Me – Architectural Designer</title>
-        <meta name="description" content="Get in touch with me for inquiries and collaborations as an architectural designer." />
-      </Head>
-
+      <Seo
+        title="Contact Me"
+        description="Get in touch about alterations, extensions, renovations and new homes across Pembrokeshire and West Wales."
+        path="/contact"
+        jsonLd={[businessSchema()]}
+      />
 
       <main className="main-content">
         <div className="page-header">
           <h1>Contact Me</h1>
-          <p>I'd love to hear from you. Whether you have a question about my work, a proposal for a new project, or just want to say hello, please don't hesitate to reach out.</p>
+          <div className="page-intro">
+            <p>If you have a project in mind, or a question about my work, please get in touch by phone or with the form below.</p>
+          </div>
         </div>
-        <ContactForm />
+
+        <div className="section grid">
+          <address className={`${styles.details} margin-col`}>
+            <p>
+              <span className={styles.label}>Telephone</span>
+              <a href={`tel:${phone.e164}`}>{phone.display}</a>
+            </p>
+            {email && (
+              <p>
+                <span className={styles.label}>Email</span>
+                <a href={`mailto:${email}`}>{email}</a>
+              </p>
+            )}
+            <p>
+              <span className={styles.label}>Address</span>
+              {address.street}
+              <br />
+              {address.locality}, {address.region}
+              <br />
+              {address.postcode}
+            </p>
+          </address>
+          <div className="content-col">
+            <ContactForm />
+          </div>
+        </div>
       </main>
     </div>
   );

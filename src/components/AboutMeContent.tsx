@@ -1,60 +1,54 @@
 import Image from 'next/image';
-import { AboutMe, ContentBlock } from '../types/about';
+import { AboutMe } from '../types/about';
 import styles from './AboutMeContent.module.css';
 
 interface AboutMeContentProps {
   data: AboutMe;
 }
 
+/**
+ * The first image is the portrait and sits in the margin column. The text
+ * runs beside it in the order it is written, and any further images follow
+ * the text.
+ */
 const AboutMeContent: React.FC<AboutMeContentProps> = ({ data }) => {
-  // Create pairs of [text, image] or [image, text]
-  const pairedSections = [];
-  let i = 0;
-  while (i < data.contentBlocks.length) {
-    const block1 = data.contentBlocks[i];
-    const block2 = data.contentBlocks[i + 1];
-
-    if (block1 && block2) {
-      pairedSections.push([block1, block2]);
-      i += 2;
-    } else if (block1) {
-      pairedSections.push([block1]);
-      i += 1;
-    }
-  }
+  const images = data.contentBlocks.filter((block) => block.type === 'image');
+  const paragraphs = data.contentBlocks.filter((block) => block.type === 'text');
+  const [portrait, ...otherImages] = images;
 
   return (
-    <div className={styles.container}>
-      {pairedSections.map((pair, index) => (
-        <div
-          key={index}
-          className={`${styles.section} ${index % 2 === 1 ? styles.reversed : ''}`}
-        >
-          {pair.map((block, blockIndex) => {
-            if (block.type === 'text') {
-              return (
-                <div key={blockIndex} className={styles.textWrapper}>
-                  <p>{block.content}</p>
-                </div>
-              );
-            }
-            if (block.type === 'image') {
-              return (
-                <div key={blockIndex} className={styles.imageWrapper}>
-                  <Image
-                    src={block.url}
-                    alt={block.altText}
-                    width={400}
-                    height={400}
-                    className={styles.image}
-                  />
-                </div>
-              );
-            }
-            return null;
-          })}
+    <div className={`${styles.container} grid`}>
+      {portrait && (
+        <div className={`${styles.portrait} margin-col`}>
+          <Image
+            src={portrait.url}
+            alt={portrait.altText}
+            width={portrait.width}
+            height={portrait.height}
+            sizes="(max-width: 899px) 100vw, 380px"
+            className={styles.portraitImage}
+            priority
+          />
         </div>
-      ))}
+      )}
+      <div className={`${styles.text} content-col`}>
+        {paragraphs.map((block, index) => (
+          <p key={index} className={index === 0 ? styles.lead : undefined}>
+            {block.content}
+          </p>
+        ))}
+        {otherImages.map((image) => (
+          <div key={image.url} className={styles.figure}>
+            <Image
+              src={image.url}
+              alt={image.altText}
+              sizes="(max-width: 899px) 100vw, 800px"
+              className={styles.figureImage}
+              fill
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

@@ -8,29 +8,27 @@ interface ServicesContentProps {
 
 const ServicesContent: React.FC<ServicesContentProps> = ({ data }) => {
   return (
-    <div className={styles.container}>
-      <div className={styles.intro}>
-        <h1 className={styles.title}>{data.intro.title}</h1>
-        <p className={styles.paragraph}>{data.intro.content}</p>
-      </div>
-      <hr className={styles.hr} />
-      {data.serviceSections.map((section, index) => (
-        <div key={index} className={styles.section}>
-          <h2 className={styles.subtitle}>{section.title}</h2>
-          <p className={styles.paragraph}>{section.description}</p>
-          <ul className={styles.serviceList}>
-            {section.services.map((service, i) => (
-              <li key={i} className={styles.serviceListItem}>
-                {service}
-              </li>
-            ))}
-          </ul>
-          {index < data.serviceSections.length - 1 && (
-            <hr className={styles.hr} />
-          )}
+    <>
+      <div className="page-header">
+        <h1>{data.intro.title}</h1>
+        <div className="page-intro">
+          <p>{data.intro.content}</p>
         </div>
+      </div>
+      {data.serviceSections.map((section) => (
+        <section key={section.title} className="section grid">
+          <h2 className="margin-col">{section.title}</h2>
+          <div className="content-col">
+            <p>{section.description}</p>
+            <ul className={styles.serviceList}>
+              {section.services.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
       ))}
-    </div>
+    </>
   );
 };
 

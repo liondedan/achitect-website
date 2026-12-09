@@ -1,40 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Wales Design website
 
-## Getting Started
+Marketing site for Wales Design, an architectural designer working across
+Pembrokeshire and West Wales. Built with Next.js (Pages Router), React and
+TypeScript, styled with CSS Modules.
 
-First, run the development server:
+## Getting started
+
+Requires Node 20.9 or newer.
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build, then generate `robots.txt` and the sitemap |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Jest, single run (`npm run test:watch` to watch) |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and a build on
+every push to `main` and every pull request.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration
 
-## Learn More
+Environment variables are documented in `.env.example`.
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_SITE_URL` is the live origin. Canonical URLs, Open Graph URLs,
+  structured data URLs, `robots.txt` and the sitemap all depend on it, so set
+  it in the hosting environment before going live.
+- The `SMTP_*` and `RECIPIENT_EMAIL` variables power the contact form. Mail is
+  sent from `SMTP_FROM` (or `SMTP_USER`) with the visitor in `Reply-To`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | Contents |
+| --- | --- |
+| `src/config/site.ts` | Business name, phone, address, navigation and structured data. Empty fields are left out of the published markup. |
+| `src/data/` | Page copy: about, process steps, FAQs and services |
+| `src/pages/` | Routes, plus the contact API route in `api/contact.ts` |
+| `src/components/Seo.tsx` | Title, description, canonical, Open Graph and JSON-LD for every page |
+| `src/tests/` | Page and API tests. Component tests sit beside their components. |
+| `website_content.md` | Plain-text copy of the site wording, for review. The code is the source of truth. |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Images are in `public/`. When adding one, record its pixel width and height
+alongside it in the data so the layout does not shift while it loads.

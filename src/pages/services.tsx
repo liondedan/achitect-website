@@ -1,20 +1,21 @@
 import type { NextPage } from 'next';
-import Head from 'next/head';
-import Header from '../components/Header';
+import Seo from '../components/Seo';
 import ServicesContent from '../components/ServicesContent';
+import CallToAction from '../components/CallToAction';
 import { servicesData } from '../data/services';
 
 const ServicesPage: NextPage = () => {
   return (
     <div className="page-container">
-      <Head>
-        <title>Services – Architectural Designer</title>
-        <meta name="description" content="Explore the architectural design, project management, and building surveying services offered." />
-      </Head>
-
+      <Seo
+        title="Architectural Design Services"
+        description="Architectural design, planning applications, listed building consent, measured surveys and co-ordination of the design and construction process."
+        path="/services"
+      />
 
       <main className="main-content">
         <ServicesContent data={servicesData} />
+        <CallToAction />
       </main>
     </div>
   );
